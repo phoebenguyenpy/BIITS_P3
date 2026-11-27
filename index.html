@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrepancies in reporting ITS study designs and analysis methods</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; margin: 0; color: #000; font-size: 15px; line-height: 1.45; }
+  .header { background: #f5f5f5; padding: 10px 20px; border-bottom: 1px solid #ddd; display: flex; flex-wrap: wrap; gap: 6px 20px; position: sticky; top: 0; z-index: 10; }
+  .header a { color: #000; text-decoration: none; cursor: pointer; }
+  .header a:hover, .header a.active { text-decoration: underline; }
+  .header a.active { font-weight: bold; }
+  main { max-width: 1400px; margin: 0 auto; padding: 0 15px 30px; }
+  .page { display: none; }
+  .page.active { display: block; }
+  h1 { font-size: 22px; margin: 20px 0 10px; text-align: center; }
+  img { max-width: 100%; height: auto; }
+
+  /* Home */
+  .intro { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .intro .text { flex: 1 1 400px; max-width: 650px; }
+  .intro .fig1 { flex: 0 1 350px; margin-top: 30px; }
+  .fig2 { max-width: 1000px; margin-top: 20px; }
+  .btn { background: #4682B4; color: #fff; font-weight: bold; border: none; padding: 10px 15px; border-radius: 5px; font-size: 15px; cursor: pointer; margin: 0 15px 10px 0; font-family: inherit; }
+  .btn:hover { background: #3a6d96; }
+  .authors { font-size: 13px; margin-top: 30px; max-width: 900px; }
+  .small { font-size: 11px; }
+
+  /* Sidebar layout */
+  .layout { display: flex; gap: 25px; align-items: flex-start; margin-top: 20px; }
+  .sidebar { flex: 0 0 300px; background: #f5f5f5; border: 1px solid #e3e3e3; border-radius: 4px; padding: 15px; }
+  .content { flex: 1 1 auto; min-width: 0; }
+  .sidebar summary { font-weight: bold; cursor: pointer; margin-bottom: 8px; }
+  .sidebar label.opt { display: flex; gap: 6px; align-items: flex-start; margin: 4px 0; font-weight: normal; cursor: pointer; }
+  .sidebar label.opt input { margin-top: 3px; }
+  .sidebar select { width: 100%; padding: 6px; font-size: 15px; margin: 6px 0 12px; }
+  .sidebar hr { border: 0; border-top: 1px solid #ddd; margin: 12px 0; }
+  .linkbtn { background: none; border: 1px solid #aaa; border-radius: 4px; padding: 3px 8px; font-size: 13px; cursor: pointer; margin: 0 6px 6px 0; }
+
+  /* Item grid */
+  .grid { display: grid; gap: 20px; }
+  .grid .cell h5 { text-align: center; font-size: 15px; margin: 0 0 10px; }
+  .grid .cell img { width: 100%; border: 1px solid #ddd; }
+  .legend { margin-top: 15px; width: 800px; max-width: 100%; }
+
+  /* Bar chart */
+  .chart-title { font-size: 18px; font-weight: bold; margin: 0 0 8px; }
+  .chart-note { font-size: 13px; color: #333; text-align: right; margin-top: 4px; }
+  svg text { font-family: Arial, sans-serif; }
+
+  @media (max-width: 800px) {
+    .layout { flex-direction: column; }
+    .sidebar { flex: 1 1 auto; width: 100%; }
+    .grid { grid-template-columns: 1fr !important; }
+    .intro .fig1 { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="header">
+  <a data-tab="home">Home</a>
+  <a data-tab="item">Frequency by item</a>
+  <a data-tab="disc">Frequency by type of discrepancy</a>
+</nav>
+
+<main>
+  <!-- Tab 1: Home -->
+  <section class="page" id="page-home">
+    <div class="intro">
+      <div class="text">
+        <h1>Discrepancies in reporting study designs and analysis methods in interrupted time series (ITS) studies</h1>
+        <p><b>Summary:</b> This study aims to investigate whether there are discrepancies in the reporting of study designs and analysis methods between the protocol and the results report among ITS studies. From a systematic literature search, we identified 44 ITS protocols and 44 corresponding results reports that address the protocol&rsquo;s ITS primary research question. We compared the protocols and their reports on a list of items related to study design and analysis items.</p>
+        <p>The processes of conducting the study were summarised below.</p>
+      </div>
+      <div class="fig1"><a href="images/Fig1.png" target="_blank"><img src="images/Fig1.png" alt="Figure 1: an interrupted time series"></a></div>
+    </div>
+    <div class="fig2"><a href="images/Fig2.png" target="_blank"><img src="images/Fig2.png" alt="Figure 2: study process"></a></div>
+    <p>Click on the buttons below to view a summary of the findings.</p>
+    <button class="btn" data-goto="item">View frequency of discrepancies by item</button>
+    <button class="btn" data-goto="disc">View frequency of discrepancies by type of discrepancies</button>
+    <div class="authors">
+      <p><b>Authors:</b> Phi-Yen Nguyen, Elizabeth Korevaar, Matthew J. Page, Joanne E. McKenzie, Simon L. Turner</p>
+      <p><b>Correspondence to:</b> Joanne E. McKenzie<br>
+        Methods in Evidence Synthesis Unit, School of Public Health and Preventive Medicine, Monash University.</p>
+      <p class="small">Findings from this study were presented at the International Research Integrity Conference 2025, Australia.<br>
+        This research was supported by an Australian Government Research Training Program (RTP) Scholarship, and a Departmental Scholarship from Monash University.<br><br>
+        Created October 2025 &copy; Phi-Yen Nguyen</p>
+    </div>
+  </section>
+
+  <!-- Tab 2: Frequency by item -->
+  <section class="page" id="page-item">
+    <div class="layout">
+      <aside class="sidebar">
+        <details open>
+          <summary>Choose items to display: <span id="item-count"></span></summary>
+          <button class="linkbtn" data-all="item-list">Select all</button><button class="linkbtn" data-none="item-list">Clear</button>
+          <div id="item-list"></div>
+        </details>
+      </aside>
+      <div class="content">
+        <div id="item-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 3: Frequency by type of discrepancy -->
+  <section class="page" id="page-disc">
+    <div class="layout">
+      <aside class="sidebar">
+        <label for="disc-select"><b>Select type of discrepancy to plot:</b></label>
+        <select id="disc-select"></select>
+        <hr>
+        <details open>
+          <summary>Select items to include: <span id="type-count"></span></summary>
+          <button class="linkbtn" data-all="type-list">Select all</button><button class="linkbtn" data-none="type-list">Clear</button>
+          <div id="type-list"></div>
+        </details>
+      </aside>
+      <div class="content">
+        <div class="chart-title" id="chart-title"></div>
+        <div id="chart"></div>
+        <div class="chart-note" id="chart-note"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// Data built from BIITS_P3_shinyapp/www/BIITS_P3_R input_shinyapp.csv
+const DATA = {"items": [{"code": "A", "name": "Primary research question"}, {"code": "B", "name": "Eligibility criteria"}, {"code": "C", "name": "Data sources"}, {"code": "D", "name": "Overall length of the time series"}, {"code": "E", "name": "Start and end dates of each segment in the time series"}, {"code": "F", "name": "No. data points in each segment in the time series"}, {"code": "G", "name": "Start and end dates of each segment in the time series, as modelled"}, {"code": "H", "name": "No. data points in each segment in the time series, as modelled"}, {"code": "I", "name": "Time interval(s) at which outcome data was aggregated"}, {"code": "J", "name": "How the interruption was modelled"}, {"code": "K", "name": "Which segments were compared to address the primary research question"}, {"code": "L", "name": "Effect estimate(s) reported"}, {"code": "M", "name": "ITS analysis method(s)"}, {"code": "N", "name": "Decision rule on whether to correct for autocorrelation"}, {"code": "O", "name": "Method(s) of testing for autocorrelation"}, {"code": "P", "name": "Method(s) of correcting for autocorrelation"}, {"code": "Q", "name": "Method(s) of testing & correcting for seasonality"}, {"code": "R", "name": "Method(s) of testing & correcting for non-stationarity"}, {"code": "S", "name": "Presence and type of control series"}, {"code": "T", "name": "Method(s) of comparing intervention and control series"}], "values": {"Missing information": {"A": [0, 44, 0.0], "B": [2, 44, 0.0454545454545455], "C": [0, 44, 0.0], "D": [9, 44, 0.204545454545455], "E": [20, 44, 0.454545454545455], "F": [7, 44, 0.159090909090909], "G": [22, 44, 0.5], "H": [12, 44, 0.272727272727273], "I": [6, 44, 0.136363636363636], "J": [7, 44, 0.159090909090909], "K": [6, 44, 0.136363636363636], "L": [13, 44, 0.295454545454545], "M": [14, 44, 0.318181818181818], "N": [34, 44, 0.772727272727273], "O": [30, 36, 0.833333333333333], "P": [34, 44, 0.772727272727273], "Q": [36, 44, 0.818181818181818], "R": [41, 44, 0.931818181818182], "S": [2, 44, 0.0454545454545455], "T": [9, 20, 0.45]}, "Any discrepancy": {"A": [13, 44, 0.295454545454545], "B": [31, 44, 0.704545454545455], "C": [20, 44, 0.454545454545455], "D": [22, 44, 0.5], "E": [17, 44, 0.386363636363636], "F": [27, 44, 0.613636363636364], "G": [15, 44, 0.340909090909091], "H": [22, 44, 0.5], "I": [8, 44, 0.181818181818182], "J": [5, 44, 0.113636363636364], "K": [4, 44, 0.0909090909090909], "L": [14, 44, 0.318181818181818], "M": [14, 44, 0.318181818181818], "N": [4, 44, 0.0909090909090909], "O": [3, 36, 0.0833333333333333], "P": [2, 44, 0.0454545454545455], "Q": [5, 44, 0.113636363636364], "R": [0, 44, 0.0], "S": [7, 44, 0.159090909090909], "T": [3, 20, 0.15]}, "Potentially important discrepancy": {"A": [10, 44, 0.227272727272727], "B": [19, 44, 0.431818181818182], "C": [10, 44, 0.227272727272727], "D": [17, 44, 0.386363636363636], "E": [12, 44, 0.272727272727273], "F": [20, 44, 0.454545454545455], "G": [12, 44, 0.272727272727273], "H": [17, 44, 0.386363636363636], "I": [8, 44, 0.181818181818182], "J": [3, 44, 0.0681818181818182], "K": [3, 44, 0.0681818181818182], "L": [11, 44, 0.25], "M": [10, 44, 0.227272727272727], "N": [2, 44, 0.0454545454545455], "O": [3, 36, 0.0833333333333333], "P": [1, 44, 0.0227272727272727], "Q": [3, 44, 0.0681818181818182], "R": [0, 44, 0.0], "S": [5, 44, 0.113636363636364], "T": [2, 20, 0.1]}, "Unjustified discrepancy": {"A": [10, 10, 1.0], "B": [19, 19, 1.0], "C": [9, 10, 0.9], "D": [13, 17, 0.764705882352941], "E": [8, 12, 0.666666666666667], "F": [14, 20, 0.7], "G": [7, 12, 0.583333333333333], "H": [13, 17, 0.764705882352941], "I": [7, 8, 0.875], "J": [3, 3, 1.0], "K": [3, 3, 1.0], "L": [11, 11, 1.0], "M": [9, 10, 0.9], "N": [2, 2, 1.0], "O": [2, 3, 0.666666666666667], "P": [1, 1, 1.0], "Q": [3, 3, 1.0], "R": [0, 0, null], "S": [4, 5, 0.8], "T": [1, 2, 0.5]}, "Discrepancy could not be assessed": {"A": [0, 44, 0.0], "B": [0, 44, 0.0], "C": [2, 44, 0.0454545454545455], "D": [4, 44, 0.0909090909090909], "E": [2, 44, 0.0454545454545455], "F": [1, 44, 0.0227272727272727], "G": [2, 44, 0.0454545454545455], "H": [2, 44, 0.0454545454545455], "I": [5, 44, 0.113636363636364], "J": [3, 44, 0.0681818181818182], "K": [5, 44, 0.113636363636364], "L": [3, 44, 0.0681818181818182], "M": [10, 44, 0.227272727272727], "N": [0, 44, 0.0], "O": [0, 36, 0.0], "P": [1, 44, 0.0227272727272727], "Q": [0, 44, 0.0], "R": [0, 44, 0.0], "S": [1, 44, 0.0227272727272727], "T": [3, 20, 0.15]}}};
+
+const COLORS = {
+  "Missing information": "grey",
+  "Any discrepancy": "#F0E442",
+  "Potentially important discrepancy": "#E69F00",
+  "Unjustified discrepancy": "#CC79A7",
+  "Discrepancy could not be assessed": "#4d4d4d"
+};
+
+const items = DATA.items;                       // [{code, name}]
+const types = Object.keys(DATA.values);         // CSV order
+const label = it => `(${it.code}) ${it.name}`;
+
+// ---- Navigation (hash-based so the phone's Back button works) ----
+function show(tab) {
+  if (!["home", "item", "disc"].includes(tab)) tab = "home";
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + tab));
+  document.querySelectorAll(".header a").forEach(a => a.classList.toggle("active", a.dataset.tab === tab));
+  if (tab === "disc") drawChart();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("[data-tab],[data-goto]").forEach(el =>
+  el.addEventListener("click", () => { location.hash = el.dataset.tab || el.dataset.goto; }));
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+// ---- Checkbox lists ----
+function buildList(id, checked, onChange) {
+  const box = document.getElementById(id);
+  items.forEach(it => {
+    const l = document.createElement("label");
+    l.className = "opt";
+    l.innerHTML = `<input type="checkbox" value="${it.code}" ${checked ? "checked" : ""}><span>${label(it)}</span>`;
+    box.appendChild(l);
+  });
+  box.addEventListener("change", onChange);
+}
+const selected = id => [...document.querySelectorAll(`#${id} input:checked`)].map(i => i.value);
+document.querySelectorAll("[data-all],[data-none]").forEach(b => b.addEventListener("click", () => {
+  const id = b.dataset.all || b.dataset.none;
+  document.querySelectorAll(`#${id} input`).forEach(i => i.checked = !!b.dataset.all);
+  document.getElementById(id).dispatchEvent(new Event("change"));
+}));
+
+// ---- Tab 2: grid of pre-drawn item figures ----
+function drawGrid() {
+  const codes = selected("item-list");
+  document.getElementById("item-count").textContent = `(${codes.length} selected)`;
+  const grid = document.getElementById("item-grid");
+  if (!codes.length) { grid.innerHTML = "<p>Please select one or more items under &ldquo;Choose items to display&rdquo; to show their plots.</p>"; return; }
+  const n = codes.length;
+  const ncol = n === 1 ? 1 : n <= 4 ? 2 : n <= 6 ? 3 : 4;   // same rule as the Shiny app
+  grid.innerHTML =
+    `<div class="grid" style="grid-template-columns: repeat(${ncol}, minmax(0, 1fr))">` +
+    codes.map(c => {
+      const it = items.find(x => x.code === c);
+      return `<div class="cell"><h5>${label(it)}</h5><a href="images/${c}.png" target="_blank"><img src="images/${c}.png" alt="${label(it)}" loading="lazy"></a></div>`;
+    }).join("") +
+    `</div><img class="legend" src="images/legend.png" alt="Legend">`;
+}
+
+// ---- Tab 3: bar chart ----
+function drawChart() {
+  const type = document.getElementById("disc-select").value;
+  const codes = selected("type-list");
+  document.getElementById("type-count").textContent = `(${codes.length} selected)`;
+
+  document.getElementById("chart-title").textContent =
+    type === "Discrepancy could not be assessed"
+      ? "Percentage of studies in which discrepancy could not be assessed due to insufficient information"
+      : "Percentage of studies with " + type.toLowerCase();
+  document.getElementById("chart-note").textContent =
+    type === "Unjustified discrepancy"
+      ? "Note: The frequency was expressed as a percentage of studies with potentially important discrepancies, which vary for each item."
+      : "Note: The frequency was expressed as a percentage of all studies (N=44), except for item (O) (N=36) and item (T) (N=20)";
+
+  const chart = document.getElementById("chart");
+  if (!codes.length) { chart.innerHTML = "<p>Please select one or more items.</p>"; return; }
+
+  const W = PHONE ? 480 : 800, H = PHONE ? 400 : 480, m = { l: 70, r: 15, t: 15, b: 55 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const step = pw / codes.length, bw = step * 0.9;
+  const y = v => m.t + ph * (1 - v);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Bar chart">`;
+  for (let v = 0; v <= 1.0001; v += 0.25) {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#ebebeb"/>`;
+    s += `<text x="${m.l - 8}" y="${y(v) + 5}" text-anchor="end" font-size="14" fill="#4d4d4d">${Math.round(v * 100)}%</text>`;
+  }
+  codes.forEach((c, i) => {
+    const cx = m.l + step * (i + 0.5);
+    const d = DATA.values[type][c];   // [n, N, pc]; pc is null when N = 0
+    if (d && d[2] !== null) {
+      s += `<rect x="${cx - bw / 2}" y="${y(d[2])}" width="${bw}" height="${ph * d[2]}" fill="${COLORS[type]}" stroke="#000">` +
+           `<title>(${c}) ${Math.round(d[2] * 100)}% (${d[0]}/${d[1]})</title></rect>`;
+    }
+    s += `<text x="${cx}" y="${H - m.b + 20}" text-anchor="middle" font-size="15" fill="#4d4d4d">${c}</text>`;
+  });
+  s += `<text x="${m.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="16">Item</text>`;
+  s += `<text transform="translate(18 ${m.t + ph / 2}) rotate(-90)" text-anchor="middle" font-size="16">Percentage (%)</text>`;
+  s += `</svg>`;
+  chart.innerHTML = s;
+}
+
+// ---- Init ----
+// On phones, fold the checklists so the figures aren't pushed below 20 checkboxes
+const PHONE = window.matchMedia("(max-width: 800px)").matches;
+if (PHONE) document.querySelectorAll(".sidebar details").forEach(d => d.open = false);
+const sel = document.getElementById("disc-select");
+types.forEach(t => sel.add(new Option(t, t)));
+sel.addEventListener("change", drawChart);
+buildList("item-list", false, drawGrid);
+buildList("type-list", true, drawChart);
+drawGrid();
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
