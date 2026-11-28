@@ -6,7 +6,8 @@
 <title>Discrepancies in reporting ITS study designs and analysis methods</title>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: Arial, sans-serif; margin: 0; color: #000; font-size: 15px; line-height: 1.45; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* stop iOS enlarging text in landscape */
+  body { font-family: Arial, sans-serif; margin: 0; color: #000; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
   .header { background: #f5f5f5; padding: 10px 20px; border-bottom: 1px solid #ddd; display: flex; flex-wrap: wrap; gap: 6px 20px; position: sticky; top: 0; z-index: 10; }
   .header a { color: #000; text-decoration: none; cursor: pointer; }
   .header a:hover, .header a.active { text-decoration: underline; }
@@ -34,7 +35,7 @@
   .sidebar summary { font-weight: bold; cursor: pointer; margin-bottom: 8px; }
   .sidebar label.opt { display: flex; gap: 6px; align-items: flex-start; margin: 4px 0; font-weight: normal; cursor: pointer; }
   .sidebar label.opt input { margin-top: 3px; }
-  .sidebar select { width: 100%; padding: 6px; font-size: 15px; margin: 6px 0 12px; }
+  .sidebar select { width: 100%; padding: 6px; font-size: 16px; margin: 6px 0 12px; }   /* <16px makes iOS zoom on tap */
   .sidebar hr { border: 0; border-top: 1px solid #ddd; margin: 12px 0; }
   .linkbtn { background: none; border: 1px solid #aaa; border-radius: 4px; padding: 3px 8px; font-size: 13px; cursor: pointer; margin: 0 6px 6px 0; }
 
@@ -42,7 +43,10 @@
   .grid { display: grid; gap: 20px; }
   .grid .cell h5 { text-align: center; font-size: 15px; margin: 0 0 10px; }
   .grid .cell img { width: 100%; border: 1px solid #ddd; }
-  .legend { margin-top: 15px; width: 800px; max-width: 100%; }
+  .legend { margin-top: 15px; font-size: 13px; max-width: 1000px; }
+  .legend .lrow { display: flex; flex-wrap: wrap; gap: 2px 28px; margin: 2px 0; }
+  .legend .sym { display: inline-block; width: 1.2em; text-align: center; }
+  .hint { display: none; font-size: 13px; color: #555; font-style: italic; margin: 4px 0 10px; }
 
   /* Bar chart */
   .chart-title { font-size: 18px; font-weight: bold; margin: 0 0 8px; }
@@ -50,10 +54,19 @@
   svg text { font-family: Arial, sans-serif; }
 
   @media (max-width: 800px) {
-    .layout { flex-direction: column; }
+    .layout { flex-direction: column; align-items: stretch; }   /* flex-start here let content grow to image width */
+    .content { width: 100%; }
     .sidebar { flex: 1 1 auto; width: 100%; }
-    .grid { grid-template-columns: 1fr !important; }
+    .grid { grid-template-columns: minmax(0, 1fr) !important; }   /* plain 1fr lets wide images stretch the column */
     .intro .fig1 { margin-top: 0; }
+    .header { padding: 4px 12px; gap: 0 16px; }
+    .header a { padding: 8px 0; }               /* bigger tap targets */
+    .sidebar label.opt { margin: 8px 0; }
+    .btn { width: 100%; margin-right: 0; }
+    h1 { font-size: 20px; }
+    .hint { display: block; }
+    .fig2 { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #eee; }
+    .fig2 img { max-width: none; width: 900px; }  /* flowchart is unreadable shrunk to phone width; swipe instead */
   }
 </style>
 </head>
@@ -76,17 +89,18 @@
       </div>
       <div class="fig1"><a href="images/Fig1.png" target="_blank"><img src="images/Fig1.png" alt="Figure 1: an interrupted time series"></a></div>
     </div>
+    <p class="hint">Swipe sideways to see the whole figure below, or tap it to open it full size.</p>
     <div class="fig2"><a href="images/Fig2.png" target="_blank"><img src="images/Fig2.png" alt="Figure 2: study process"></a></div>
     <p>Click on the buttons below to view a summary of the findings.</p>
     <button class="btn" data-goto="item">View frequency of discrepancies by item</button>
     <button class="btn" data-goto="disc">View frequency of discrepancies by type of discrepancies</button>
     <div class="authors">
       <p><b>Authors:</b> Phi-Yen Nguyen, Elizabeth Korevaar, Matthew J. Page, Joanne E. McKenzie, Simon L. Turner</p>
-      <p><b>Correspondence to:</b> Joanne E. McKenzie<br>
+      <p><b>Correspondence to:</b> Phoebe Nguyen (<a href="mailto:phoebe.nguyen@monash.edu">phoebe.nguyen@monash.edu</a>)<br>
         Methods in Evidence Synthesis Unit, School of Public Health and Preventive Medicine, Monash University.</p>
-      <p class="small">Findings from this study were presented at the International Research Integrity Conference 2025, Australia.<br>
+      <p class="small">Findings from this study were presented at the Cochrane Colloquium 2026, Krakow, Poland.<br>
         This research was supported by an Australian Government Research Training Program (RTP) Scholarship, and a Departmental Scholarship from Monash University.<br><br>
-        Created October 2025 &copy; Phi-Yen Nguyen</p>
+        Created November 2026 &copy; Phi-Yen Nguyen</p>
     </div>
   </section>
 
@@ -183,13 +197,33 @@ function drawGrid() {
   const n = codes.length;
   const ncol = n === 1 ? 1 : n <= 4 ? 2 : n <= 6 ? 3 : 4;   // same rule as the Shiny app
   grid.innerHTML =
+    `<p class="hint">Tap a figure to open it full size, then pinch to zoom.</p>` +
     `<div class="grid" style="grid-template-columns: repeat(${ncol}, minmax(0, 1fr))">` +
     codes.map(c => {
       const it = items.find(x => x.code === c);
       return `<div class="cell"><h5>${label(it)}</h5><a href="images/${c}.png" target="_blank"><img src="images/${c}.png" alt="${label(it)}" loading="lazy"></a></div>`;
     }).join("") +
-    `</div><img class="legend" src="images/legend.png" alt="Legend">`;
+    `</div>` + LEGEND;
 }
+
+// Legend rebuilt as text (from images/legend.png) so it stays readable on phones
+// One inner array per legend row, grouped as in the original picture
+const LEGEND = `<div class="legend">` + [
+  [["#E69F00", "&#9679;", "RR details did not match protocol"],
+   ["#E69F00", "&#9632;", "RR had fewer details than protocol"],
+   ["#E69F00", "&#9670;", "RR had more details than protocol"]],
+  [["#009E73", "&#9679;", "RR details matched protocol"],
+   ["#000000", "&#9679;", "Insufficient detail was reported to enable an assessment"]],
+  [["#BEBEBE", "&#9679;", "Missing information in protocol"],
+   ["#BEBEBE", "&#9632;", "Missing information in RR"],
+   ["#BEBEBE", "&#9670;", "Missing information in both protocol and RR"]],
+  [["#D55E00", "&#9679;", "Discrepancies had <i>potential</i> to significantly impact the results"]],
+  [["#0072B2", "&#9679;", "Discrepancies had no significant impact on the results"]],
+  [["#CC79A7", "&#9679;", "Justifications were not provided by authors for the discrepancies"]],
+  [["#56B4E9", "&#9679;", "Justifications were provided by authors for the discrepancies"]]
+].map(row => `<div class="lrow">` + row.map(([c, s, t]) =>
+  `<span><span class="sym" style="color:${c}">${s}</span>${t}</span>`).join("") + `</div>`).join("") +
+  `<div style="margin-top:4px;color:#555">RR: results report.</div></div>`;
 
 // ---- Tab 3: bar chart ----
 function drawChart() {
@@ -209,7 +243,8 @@ function drawChart() {
   const chart = document.getElementById("chart");
   if (!codes.length) { chart.innerHTML = "<p>Please select one or more items.</p>"; return; }
 
-  const W = PHONE ? 480 : 800, H = PHONE ? 400 : 480, m = { l: 70, r: 15, t: 15, b: 55 };
+  // Smaller drawing area on phones = less shrinking, so axis text stays ~13-14px on screen
+  const W = PHONE ? 360 : 800, H = PHONE ? 330 : 480, m = { l: PHONE ? 58 : 70, r: 10, t: 15, b: 55 };
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
   const step = pw / codes.length, bw = step * 0.9;
   const y = v => m.t + ph * (1 - v);
