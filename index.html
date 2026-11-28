@@ -96,7 +96,7 @@
     <button class="btn" data-goto="disc">View frequency of discrepancies by type of discrepancies</button>
     <div class="authors">
       <p><b>Authors:</b> Phi-Yen Nguyen, Elizabeth Korevaar, Matthew J. Page, Joanne E. McKenzie, Simon L. Turner</p>
-      <p><b>Correspondence to:</b> Phoebe Nguyen (<a href="mailto:phoebe.nguyen@monash.edu">phoebe.nguyen@monash.edu</a>)<br>
+      <p><b>Correspondence to:</b> Phoebe Nguyen (<span id="corr-email">phoebe.nguyen [at] monash [dot] edu</span>)<br>
         Methods in Evidence Synthesis Unit, School of Public Health and Preventive Medicine, Monash University.</p>
       <p class="small">Findings from this study were presented at the Cochrane Colloquium 2026, Krakow, Poland.<br>
         This research was supported by an Australian Government Research Training Program (RTP) Scholarship, and a Departmental Scholarship from Monash University.<br><br>
@@ -269,6 +269,11 @@ function drawChart() {
 }
 
 // ---- Init ----
+// Email assembled in the browser so the full address never appears in the page source (reduces spam harvesting)
+(() => {
+  const a = ["phoebe.nguyen", "monash.edu"].join("@");
+  document.getElementById("corr-email").innerHTML = `<a href="mailto:${a}">${a}</a>`;
+})();
 // On phones, fold the checklists so the figures aren't pushed below 20 checkboxes
 const PHONE = window.matchMedia("(max-width: 800px)").matches;
 if (PHONE) document.querySelectorAll(".sidebar details").forEach(d => d.open = false);
